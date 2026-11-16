@@ -1,6 +1,11 @@
 namespace Gnik_luos {
     // 按登记序逐条铺:线是立体盒子(逐段逐面),图是一张四边形(一组 6 个顶点),文字是逐字形一组四边形,地图是一整层瓦片一张图集
     void Draw::draw() {
+        for (auto& command : commands) {   // 整帧的文字先烤完字形:图集在排版中途重建会把先前命令的 uv 一起作废
+            if (Text* text = std::get_if<Text>(&command)) {
+                text->warm();
+            }
+        }
         for (auto& command : commands) {
             if (Line* line = std::get_if<Line>(&command)) {
                 line->update();

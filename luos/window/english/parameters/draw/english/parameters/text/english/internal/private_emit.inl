@@ -1,6 +1,6 @@
 namespace Gnik_luos {
     // 一个字形(或没绑字体时的占位方块)摊成两个三角形
-    // 位图左上角 = 笔位 + 偏移,基线下移;再按旋转中心转四个角;uv 要给反过来(图集/贴图的 v = 0 在顶行,世界 y 越往上越大)
+    // 位图左上角 = 笔位 + 偏移(offset_y 向上为正);再按旋转中心转四个角;uv 反过来给(贴图 v = 0 在顶行)
     void Text::private_emit(const Glyph& glyph, float pen_x, float baseline, bool placeholder, float box_width, float box_height) {
         double left = 0.0;
         double top = 0.0;

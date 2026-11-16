@@ -29,6 +29,7 @@ namespace Gnik_luos {
 #include "english/internal/private_align_offset.inl"
 #include "english/internal/private_emit.inl"
 #include "english/internal/private_layout.inl"
+#include "english/method/warm.inl"
 //json 加载
 #include "english/batch_load.inl"
 //对外查询

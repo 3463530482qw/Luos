@@ -19,15 +19,16 @@ namespace Gnik_luos {
         grown->width = width;
         grown->height = height;
         grown->pixels.assign(static_cast<size_t>(width) * static_cast<size_t>(height) * 4, 0);   // 先备好像素表:重烤要往里写
-        target = grown;   // 先换上去:重烤拿到的就是新对象(烤进去的字形由 private_bake 记进新图集)
 
         const double scale = private_scale(grown->pixel_height);
         for (char32_t codepoint : order) {
-            grown->glyph_order.push_back(codepoint);
             int advance = 0;
             int bearing = 0;
             stbtt_GetCodepointHMetrics(&font_info, static_cast<int>(codepoint), &advance, &bearing);
-            private_bake(grown, codepoint, scale, static_cast<float>(static_cast<double>(advance) * scale));
+            const Glyph baked = private_bake(grown, codepoint, scale, static_cast<float>(static_cast<double>(advance) * scale));
+            grown->glyph_order.push_back(codepoint);
+            grown->glyph.emplace(codepoint, baked);   // 重烤出来的 uv 也要进表:否则表里只剩最后一批字形
         }
+        target = grown;   // 重烤途中又长过一次的话 grown 已经是最新那张
     }
 }

@@ -39,6 +39,7 @@ namespace Gnik_luos {
             return cached->second;
         }
         Glyph baked = private_bake(target, codepoint, scale, blank.advance);
+        atlas_map[pixel_height] = target;   // 图集满了会换一张新的:换回来的对象要写回表里,后面取像素/取图集才是同一张
         if (baked.width <= 0.0f || baked.height <= 0.0f) {
             return blank;   // 空白字符(空格这类):有前进量,没有位图
         }

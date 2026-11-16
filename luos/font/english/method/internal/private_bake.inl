@@ -27,9 +27,8 @@ namespace Gnik_luos {
         for (int attempt = 0; attempt < 2; attempt++) {
             if (private_place(*target, bitmap, width, height, metric)) {
                 stbtt_FreeBitmap(bitmap, nullptr);
-                const std::array<int, 4> pad = private_pad(width, height);
-                metric.offset_x = static_cast<float>(offset_x - pad[0]);
-                metric.offset_y = static_cast<float>(offset_y - pad[1]);   // 基线以下的字形 offset_y 是负的:如实带出来
+                metric.offset_x = static_cast<float>(offset_x);   // uv 只覆盖墨迹:位置按 stb 原值给,补边不进偏移
+                metric.offset_y = static_cast<float>(-offset_y);  // 世界 y 向上,stb 的 offset_y 向下:取反才是基线以上的高
                 return metric;
             }
             if (attempt == 0) {

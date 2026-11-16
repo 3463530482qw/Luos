@@ -1,15 +1,22 @@
 namespace Gnik_luos {
-    // 逐行逐字排:文字块左上角定第一行基线,行高往下推,每行按对齐挪一个身位
+    // 逐行逐字排:文字块左上角定第一行顶部,基线在它下面一个 ascent;行高往下推,每行按对齐挪一个身位
     // 绑了字体就取字形,没绑就按字号排方块(默认字形贴图铺满每个方块)
     void Text::private_layout() {
+        const bool placeholder = face == nullptr;
         const double pixel_height = static_cast<double>(font_size);
         const double step = line_height > 0.0f
             ? static_cast<double>(line_height)
-            : (face == nullptr ? pixel_height : face->line_height(pixel_height));
-        double baseline = static_cast<double>(y1) + (face == nullptr ? pixel_height : face->ascent(pixel_height));
-        const bool placeholder = face == nullptr;
+            : (placeholder ? pixel_height : face->line_height(pixel_height));
+        double baseline = placeholder
+            ? static_cast<double>(y1)
+            : static_cast<double>(y1) - face->ascent(pixel_height);
         const float box_width = font_size * static_cast<float>(font_default_texture_advance);
         const float box_height = font_size;   // 方块高 = 字号
+        if (!placeholder) {   // 先烤完整段字形:图集重建会重排所有 uv,边排边烤会让先发出的顶点作废
+            for (char32_t codepoint : utf8_decode(content)) {
+                face->glyph(codepoint, pixel_height);
+            }
+        }
         size_t begin = 0;
         while (begin <= content.size()) {
             const size_t end = content.find_first_of("\r\n", begin);
@@ -31,7 +38,7 @@ namespace Gnik_luos {
             if (begin == std::string::npos) {
                 break;
             }
-            baseline += step;
+            baseline -= step;
         }
     }
 }

@@ -49,7 +49,9 @@ namespace Gnik_luos {
                     texture_pixels.channels = 4;
                 }
                 texture_revision = current == nullptr ? 0 : current->revision;
-                texture_key = glyph_texture_key(texture_pixels);
+                // 键里必须带图集内容版本:同一张图集继续烤新字形时地址与尺寸都不变,
+                // 只按"像素身份 + 尺寸"认槽位会让渲染侧一直用第一次上传的那份旧内容
+                texture_key = glyph_texture_key(texture_pixels) + ":" + std::to_string(texture_revision);
             });
         }
     }

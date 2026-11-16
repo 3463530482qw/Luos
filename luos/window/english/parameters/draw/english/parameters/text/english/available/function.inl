@@ -1,4 +1,5 @@
 void update();   // 检查脏标记:脏了就按文字重排一遍(字形没烤过会现烤,贴图键与像素也在这一步定死)
+void warm();     // 只把这段文字的字形烤进图集,不进顶点:整帧先烤完,排版时图集就不会再重建
 const std::vector<Vertex>& vertex() const;
 Text& font(Font& face_value);   // 绑定字体
 Text& texture(const std::string& path);   // 没绑字体时改用的贴图路径(空 = 库内那张默认字形贴图)
