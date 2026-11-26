@@ -1,4 +1,4 @@
-#include "english/parameters/information_image.inl"
+#include "english/parameters/information_image/main.hpp"
 namespace Gnik_luos {
     class Image {
         public:
