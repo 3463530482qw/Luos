@@ -9,8 +9,8 @@ namespace Gnik_luos {
             #include "english/available/internal/function.inl"
     };
 }
-#include "english/method/available/main.inl"
-#include "english/method/available/create.inl"
-#include "english/method/available/destroy.inl"
+#include "english/method/public/main.inl"
+#include "english/method/public/create.inl"
+#include "english/method/public/destroy.inl"
 #include "english/method/internal/pick_format.inl"
 #include "english/method/internal/find_memory_type.inl"

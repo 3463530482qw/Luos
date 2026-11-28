@@ -6,5 +6,5 @@ namespace Gnik_luos {
             #include "english/available/function.inl"
     };
 }
-#include "english/method/available/create.inl"
-#include "english/method/available/wait.inl"
+#include "english/method/public/create.inl"
+#include "english/method/public/wait.inl"

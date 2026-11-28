@@ -12,5 +12,5 @@ namespace Gnik_luos {
     };
     using 窗口配置信息 = Window_settings_info;
 }
-#include "english/private_load_camera.inl"
-#include "english/load.inl"
+#include "english/method/internal/private_load_camera.inl"
+#include "english/method/public/load.inl"

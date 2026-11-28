@@ -25,12 +25,12 @@ namespace Gnik_luos {
             ~Window_vulkan();
     };
 }
-#include "english/method/available/main.inl"
-#include "english/method/available/init.inl"
-#include "english/method/available/request_rebuild.inl"
-#include "english/method/available/draw_frame.inl"
-#include "english/method/available/destroy.inl"
-#include "english/method/available/viewport_origin.inl"
+#include "english/method/public/main.inl"
+#include "english/method/public/init.inl"
+#include "english/method/public/request_rebuild.inl"
+#include "english/method/public/draw_frame.inl"
+#include "english/method/public/destroy.inl"
+#include "english/method/public/viewport_origin.inl"
 #include "english/method/internal/find_graphics_queue_family.inl"
 #include "english/method/internal/vulkan_engine.inl"
 #include "english/method/internal/create_swapchain.inl"

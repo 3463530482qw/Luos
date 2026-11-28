@@ -11,7 +11,7 @@ namespace Gnik_luos {
     using 键盘 = Key_board;
     class Window;
 }
-#include "english/press.inl"
-#include "english/hold.inl"
-#include "english/release.inl"
-#include "english/update.inl"
+#include "english/method/public/press.inl"
+#include "english/method/public/hold.inl"
+#include "english/method/public/release.inl"
+#include "english/method/public/update.inl"

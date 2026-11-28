@@ -12,9 +12,9 @@ namespace Gnik_luos {
     };
     using 运行 = Run;
 }
-#include "english/scene.inl"
-#include "english/thread.inl"
-#include "english/start.inl"
-#include "english/window.inl"
-#include "english/router.inl"
+#include "english/method/public/scene.inl"
+#include "english/method/public/thread.inl"
+#include "english/method/public/start.inl"
+#include "english/method/public/window.inl"
+#include "english/method/internal/router.inl"
 #include "main.inl"

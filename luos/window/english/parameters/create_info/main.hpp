@@ -10,5 +10,5 @@ namespace Gnik_luos {
     };
     using 窗口创建信息 = Window_create_info;
 }
-#include "english/private_load.inl"
-#include "english/load.inl"
+#include "english/method/internal/private_load.inl"
+#include "english/method/public/load.inl"

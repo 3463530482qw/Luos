@@ -18,13 +18,13 @@ namespace Gnik_luos {
     };
     using 服务器 = Server;
 }
-#include "english/load.inl"
-#include "english/get.inl"
-#include "english/post.inl"
-#include "english/start.inl"
-#include "english/stop.inl"
-#include "english/wait.inl"
-#include "english/running.inl"
+#include "english/method/public/load.inl"
+#include "english/method/public/get.inl"
+#include "english/method/public/post.inl"
+#include "english/method/public/start.inl"
+#include "english/method/public/stop.inl"
+#include "english/method/public/wait.inl"
+#include "english/method/public/running.inl"
 #include "english/method/internal/private_validate.inl"
 #include "english/method/internal/private_apply.inl"
 #include "main.inl"

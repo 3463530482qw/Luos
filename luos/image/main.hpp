@@ -10,9 +10,9 @@ namespace Gnik_luos {
     };
     using 图片 = Image;
 }
-#include "english/available/internal/function.inl"
-#include "english/load.inl"
-#include "english/find.inl"
-#include "english/forget.inl"
-#include "english/save.inl"
-#include "english/clear.inl"
+#include "english/method/internal/next_texture_identity.inl"
+#include "english/method/public/load.inl"
+#include "english/method/public/find.inl"
+#include "english/method/public/forget.inl"
+#include "english/method/public/save.inl"
+#include "english/method/public/clear.inl"

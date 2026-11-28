@@ -13,8 +13,8 @@ namespace Gnik_luos {
     };
     using 场景 = Scene;
 }
-#include "english/load.inl"
-#include "english/remove.inl"
-#include "english/clear.inl"
-#include "english/specify.inl"
+#include "english/method/public/load.inl"
+#include "english/method/public/remove.inl"
+#include "english/method/public/clear.inl"
+#include "english/method/public/specify.inl"
 #include "main.inl"

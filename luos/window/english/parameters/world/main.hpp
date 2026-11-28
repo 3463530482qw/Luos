@@ -10,4 +10,4 @@ namespace Gnik_luos {
             #include "english/available/function.inl"
     };
 }
-#include "english/method/intersect_ground.inl"
+#include "english/method/public/intersect_ground.inl"

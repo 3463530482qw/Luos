@@ -12,11 +12,11 @@ namespace Gnik_luos {
             #include "english/available/internal/function.inl"
     };
 }
-#include "english/method/available/main.inl"
-#include "english/method/available/layout.inl"
-#include "english/method/available/descriptor.inl"
-#include "english/method/available/record_barrier.inl"
-#include "english/method/available/destroy.inl"
+#include "english/method/public/main.inl"
+#include "english/method/public/layout.inl"
+#include "english/method/public/descriptor.inl"
+#include "english/method/public/record_barrier.inl"
+#include "english/method/public/destroy.inl"
 #include "english/method/internal/take.inl"
 #include "english/method/internal/create_layout.inl"
 #include "english/method/internal/create_slot.inl"

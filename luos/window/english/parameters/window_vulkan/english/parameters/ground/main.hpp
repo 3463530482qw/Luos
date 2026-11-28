@@ -12,10 +12,10 @@ namespace Gnik_luos {
             #include "english/available/internal/function.inl"
     };
 }
-#include "english/method/available/main.inl"
-#include "english/method/available/create.inl"
-#include "english/method/available/prepare.inl"
-#include "english/method/available/draw.inl"
-#include "english/method/available/destroy.inl"
+#include "english/method/public/main.inl"
+#include "english/method/public/create.inl"
+#include "english/method/public/prepare.inl"
+#include "english/method/public/draw.inl"
+#include "english/method/public/destroy.inl"
 #include "english/method/internal/load_shader.inl"
 #include "english/method/internal/create_pipeline.inl"

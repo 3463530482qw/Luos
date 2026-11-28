@@ -15,11 +15,11 @@ namespace Gnik_luos {
     };
     using 窗口时间 = Window_time;
 }
-#include "english/load.inl"
-#include "english/time.inl"
-#include "english/youklx_frame_time.inl"
-#include "english/ema_frame_time.inl"
-#include "english/sleep.inl"
-#include "english/router.inl"
-#include "english/update.inl"
+#include "english/method/public/load.inl"
+#include "english/method/internal/time.inl"
+#include "english/method/internal/youklx_frame_time.inl"
+#include "english/method/internal/ema_frame_time.inl"
+#include "english/method/internal/sleep.inl"
+#include "english/method/public/router.inl"
+#include "english/method/public/update.inl"
 #include "main.inl"

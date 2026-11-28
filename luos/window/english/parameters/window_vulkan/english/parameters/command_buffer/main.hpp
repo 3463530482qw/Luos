@@ -6,8 +6,8 @@ namespace Gnik_luos {
             #include "english/available/function.inl"
     };
 }
-#include "english/method/available/allocate.inl"
-#include "english/method/available/begin.inl"
-#include "english/method/available/begin_render_pass.inl"
-#include "english/method/available/set_viewport.inl"
-#include "english/method/available/end.inl"
+#include "english/method/public/allocate.inl"
+#include "english/method/public/begin.inl"
+#include "english/method/public/begin_render_pass.inl"
+#include "english/method/public/set_viewport.inl"
+#include "english/method/public/end.inl"

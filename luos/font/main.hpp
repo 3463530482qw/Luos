@@ -16,11 +16,11 @@ namespace Gnik_luos {
     };
     using 字体 = Font;
 }
-#include "english/method/load.inl"
-#include "english/method/glyph.inl"
-#include "english/method/atlas.inl"
-#include "english/method/metrics.inl"
-#include "english/method/information_image_default_font.inl"
+#include "english/method/public/load.inl"
+#include "english/method/public/glyph.inl"
+#include "english/method/public/atlas.inl"
+#include "english/method/public/metrics.inl"
+#include "english/method/public/information_image_default_font.inl"
 #include "english/method/internal/private_power_of_two.inl"
 #include "english/method/internal/private_scale.inl"
 #include "english/method/internal/private_load.inl"

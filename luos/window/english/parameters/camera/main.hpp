@@ -7,20 +7,20 @@ namespace Gnik_luos {
         public:
             #include "english/available/function.inl"
         private:
-            #include "english/internal/variable.inl"
+            #include "english/available/internal/variable.inl"
         private:
-            #include "english/internal/function.inl"
+            #include "english/available/internal/function.inl"
     };
 }
-#include "english/method/available/canvas_rect.inl"
-#include "english/method/available/apply_default.inl"
-#include "english/method/available/view_matrix.inl"
-#include "english/method/available/projection_view_space.inl"
-#include "english/method/available/view_projection.inl"
-#include "english/method/available/ray_through_screen.inl"
-#include "english/method/available/canvas_from_screen.inl"
-#include "english/method/available/world_from_screen.inl"
-#include "english/method/available/canvas_uv.inl"
+#include "english/method/public/canvas_rect.inl"
+#include "english/method/public/apply_default.inl"
+#include "english/method/public/view_matrix.inl"
+#include "english/method/public/projection_view_space.inl"
+#include "english/method/public/view_projection.inl"
+#include "english/method/public/ray_through_screen.inl"
+#include "english/method/public/canvas_from_screen.inl"
+#include "english/method/public/world_from_screen.inl"
+#include "english/method/public/canvas_uv.inl"
 #include "english/method/internal/aspect.inl"
 #include "english/method/internal/rotation_basis.inl"
 #include "english/method/internal/view_direction.inl"

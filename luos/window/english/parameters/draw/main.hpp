@@ -18,10 +18,10 @@ namespace Gnik_luos {
     };
     using 绘制 = Draw;
 }
-#include "english/method/bind_vertex_sink.inl"
-#include "english/method/bind_span_sink.inl"
-#include "english/method/line.inl"
-#include "english/method/picture.inl"
-#include "english/method/text.inl"
-#include "english/method/tilemap.inl"
-#include "english/method/draw.inl"
+#include "english/method/public/bind_vertex_sink.inl"
+#include "english/method/public/bind_span_sink.inl"
+#include "english/method/public/line.inl"
+#include "english/method/public/picture.inl"
+#include "english/method/public/text.inl"
+#include "english/method/public/tilemap.inl"
+#include "english/method/public/draw.inl"

@@ -14,5 +14,5 @@ namespace Gnik_luos {
     using 图片信息 = Information_image;
 }
 #include "main.inl"
-#include "english/assign.inl"
-#include "english/clear.inl"
+#include "english/method/public/assign.inl"
+#include "english/method/public/clear.inl"

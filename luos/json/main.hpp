@@ -11,8 +11,8 @@ namespace Gnik_luos {
     };
     using 配置文件 = Json;
 }
-#include "english/add.inl"
-#include "english/remove.inl"
-#include "english/clear.inl"
-#include "english/get.inl"
+#include "english/method/public/add.inl"
+#include "english/method/public/remove.inl"
+#include "english/method/public/clear.inl"
+#include "english/method/public/get.inl"
 #include "main.inl"

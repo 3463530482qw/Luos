@@ -9,4 +9,4 @@ namespace Gnik_luos {
     };
     using 火山初始化信息 = Vulkan_info;
 }
-#include "english/batch_load.inl"
+#include "english/method/public/batch_load.inl"

@@ -12,11 +12,11 @@ namespace Gnik_luos {
     using 地图 = Tilemap;
 }
 //链式设置(与图片/文字同风格:返回自身,drawer 收下这一帧就画)
-#include "english/texture.inl"
-#include "english/settings.inl"
+#include "english/method/public/texture.inl"
+#include "english/method/public/settings.inl"
 //几何
-#include "english/update.inl"
-#include "english/internal/private_emit.inl"
-#include "english/internal/private_layout.inl"
+#include "english/method/public/update.inl"
+#include "english/method/internal/private_emit.inl"
+#include "english/method/internal/private_layout.inl"
 //对外查询
-#include "english/vertex.inl"
+#include "english/method/public/vertex.inl"

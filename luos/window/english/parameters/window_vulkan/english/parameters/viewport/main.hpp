@@ -7,4 +7,4 @@ namespace Gnik_luos {
             #include "english/available/function.inl"
     };
 }
-#include "english/method/available/rebuild.inl"
+#include "english/method/public/rebuild.inl"

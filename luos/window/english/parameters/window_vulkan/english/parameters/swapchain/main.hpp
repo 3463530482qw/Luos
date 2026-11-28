@@ -8,6 +8,6 @@ namespace Gnik_luos {
             #include "english/available/function.inl"
     };
 }
-#include "english/method/available/create.inl"
-#include "english/method/available/create_image_views.inl"
-#include "english/method/available/reset.inl"
+#include "english/method/public/create.inl"
+#include "english/method/public/create_image_views.inl"
+#include "english/method/public/reset.inl"
