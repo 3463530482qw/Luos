@@ -1,7 +1,7 @@
 # 工作规范
 此文件内容不该被修改
 
-项目位置：D:\MemorySea
+项目位置：work\apps
 库位置:D:\Luos
 llvm-ucrt-mingw编译器及部分第三方库:D:\mingw64
 vulakn位置:C:\vulkan

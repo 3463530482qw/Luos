@@ -16,4 +16,5 @@ namespace Gnik_luos {
 #include "english/load.inl"
 #include "english/remove.inl"
 #include "english/clear.inl"
+#include "english/specify.inl"
 #include "main.inl"
