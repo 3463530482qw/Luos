@@ -2,3 +2,7 @@
 compile_commands.json
 work/
 game/build/
+.clangd
+.cache/
+.codebuddy/
+.shot/
