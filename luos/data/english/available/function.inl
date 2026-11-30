@@ -1,0 +1,13 @@
+Database& open(std::string_view path);
+void close();
+bool opened() const;
+int execute(std::string_view statement, const std::vector<std::string>& parameters = {});
+Database_rows query(std::string_view statement, const std::vector<std::string>& parameters = {});
+long long insert(std::string_view statement, const std::vector<std::string>& parameters = {});
+void transaction(const std::function<void()>& body);
+void backup(std::string_view path);
+void export_json(std::string_view table, std::string_view path);
+void export_sql(std::string_view path);
+bool healthy();
+int schema_version();
+std::string library_version() const;

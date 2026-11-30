@@ -1,0 +1,10 @@
+void private_ensure_opened() const;
+void private_apply_pragmas();
+void private_bind(sqlite3_stmt* statement, const std::vector<std::string>& parameters, std::string_view method) const;
+std::string private_quote_identifier(std::string_view name) const;
+std::string private_quote_text(std::string_view text) const;
+std::string private_quote_value(sqlite3_stmt* statement, int column) const;
+std::string private_escape_json(std::string_view text) const;
+std::wstring private_wide_path(std::string_view text) const;
+void private_write_file(std::string_view path, std::string_view content) const;
+void private_move_file(std::string_view source, std::string_view target) const;
