@@ -15,4 +15,5 @@ namespace Gnik_luos {
 #include "english/method/public/remove.inl"
 #include "english/method/public/clear.inl"
 #include "english/method/public/get.inl"
+#include "english/method/public/refresh.inl"
 #include "main.inl"
