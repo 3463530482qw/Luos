@@ -10,7 +10,7 @@ namespace Gnik_luos {
         double baseline = placeholder
             ? static_cast<double>(y1)
             : static_cast<double>(y1) - face->ascent(pixel_height);
-        const float box_width = font_size * static_cast<float>(font_default_texture_advance);
+        const float box_width = font_size * static_cast<float>(Font::default_advance());
         const float box_height = font_size;   // 方块高 = 字号
         if (!placeholder) {   // 先烤完整段字形:图集重建会重排所有 uv,边排边烤会让先发出的顶点作废
             for (char32_t codepoint : utf8_decode(content)) {

@@ -1,5 +1,4 @@
 namespace Gnik_luos {
-    // 字体的字形上界(设计单位里最大的框):行宽按它定,免得到处重建图集;字体没给就用字号兜底
     int Font::private_glyph_bound(double scale) const {
         int x0 = 0;
         int y0 = 0;

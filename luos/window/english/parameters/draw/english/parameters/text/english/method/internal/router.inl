@@ -10,20 +10,19 @@ namespace Gnik_luos {
         if (placeholder) {
             private_route.push_back([this]() {
                 // 贴图边长按"一个方块会有多少像素"取 2 的幂:放大后的毛刺最少
-                const double box_pixels = std::max(static_cast<double>(font_size), static_cast<double>(font_size) * font_default_texture_advance);
+                const double box_pixels = std::max(static_cast<double>(font_size), static_cast<double>(font_size) * Font::default_advance());
                 int side = static_cast<int>(std::ceil(std::log2(std::max(box_pixels, 1.0))));
                 side = 1 << std::clamp(side, 1, 9);
                 if (texture_pixels.data == nullptr || texture_pixels.width != side) {
                     // 只在边长真的变了才重造:每帧重造会让贴图槽位一直新建
-                    texture_pixels = Information_image_default_font(side);
+                    texture_pixels = Font::default_image(side);
                     texture_pixels.data = texture_pixels.pixels.data();
                 }
                 texture_key = glyph_texture_key(texture_pixels);
             });
         } else {
             private_route.push_back([this]() {
-                const size_t existing = face->atlas_map.size();
-                if (face->atlas(static_cast<double>(font_size)) == nullptr && existing >= font_size_limit) {
+                if (!(*face).size_available(static_cast<double>(font_size))) {
                     throw std::runtime_error("Text::update => Too many sizes on one font");
                 }
             });

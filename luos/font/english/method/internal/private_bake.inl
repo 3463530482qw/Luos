@@ -1,6 +1,4 @@
 namespace Gnik_luos {
-    // 烤一个字形:光栅化 → 补成 2 的幂正方形 → 放进图集
-    // 图集放不下就换更大的重来一次;换过之后还放不下(字体没报准字形上界)就抛,绝不在原地打转
     Glyph Font::private_bake(std::shared_ptr<Atlas_info>& target, char32_t codepoint, double scale, float advance) {
         int width = 0;
         int height = 0;
@@ -20,15 +18,13 @@ namespace Gnik_luos {
         metric.advance = advance;
         if (bitmap == nullptr || width <= 0 || height <= 0) {
             stbtt_FreeBitmap(bitmap, nullptr);
-            return metric;   // 空白字形:只有前进量
+            return metric;
         }
-
-        // 最多两步:先按现图集放,放不下换更大的再放一次;两步都不成就是字形比图集上界还大
         for (int attempt = 0; attempt < 2; attempt++) {
             if (private_place(*target, bitmap, width, height, metric)) {
                 stbtt_FreeBitmap(bitmap, nullptr);
-                metric.offset_x = static_cast<float>(offset_x);   // uv 只覆盖墨迹:位置按 stb 原值给,补边不进偏移
-                metric.offset_y = static_cast<float>(-offset_y);  // 世界 y 向上,stb 的 offset_y 向下:取反才是基线以上的高
+                metric.offset_x = static_cast<float>(offset_x);
+                metric.offset_y = static_cast<float>(-offset_y);
                 return metric;
             }
             if (attempt == 0) {

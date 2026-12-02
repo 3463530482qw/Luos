@@ -16,4 +16,6 @@ namespace Gnik_luos {
           width(other.width),
           height(other.height),
           channels(other.channels) {}
+
+    Information_image::~Information_image() = default;
 }

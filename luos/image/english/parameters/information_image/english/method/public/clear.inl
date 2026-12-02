@@ -1,7 +1,7 @@
 namespace Gnik_luos {
     void Information_image::clear() {
         if (pixels.empty() && data != nullptr) {
-            stbi_image_free(data);   // 外部交给图片模块的像素:由模块统一放掉
+            stbi_image_free(data);
         }
         pixels.clear();
         data = nullptr;

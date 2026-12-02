@@ -13,7 +13,7 @@ namespace Gnik_luos {
     // 一个码位的前进量:绑了字体取字形的,没绑就按"字号 × 默认字宽比"推一个方块
     float Text::private_advance(char32_t codepoint) const {
         if (face == nullptr) {
-            return font_size * static_cast<float>(font_default_texture_advance);
+            return font_size * static_cast<float>(Font::default_advance());
         }
         return face->glyph(codepoint, static_cast<double>(font_size)).advance;
     }
