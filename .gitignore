@@ -4,6 +4,5 @@ work/
 game/build/
 .clangd
 .cache/
-.codebuddy
+.codebuddy/
 .shot/
-.cache
