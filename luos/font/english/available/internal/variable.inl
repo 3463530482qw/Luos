@@ -2,7 +2,6 @@ static constexpr size_t font_size_limit = 16;
 static constexpr int atlas_glyph_margin = 1;
 static constexpr int atlas_pixel_limit = 2048 * 2048;
 static constexpr int atlas_row_budget = 4;
-static constexpr int font_default_texture_size = 64;
 static constexpr double font_default_texture_advance = 1.25;
 static constexpr int font_default_texture_limit = 512;
 std::string name{};

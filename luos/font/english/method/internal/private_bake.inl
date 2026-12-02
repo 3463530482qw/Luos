@@ -23,7 +23,10 @@ namespace Gnik_luos {
         for (int attempt = 0; attempt < 2; attempt++) {
             if (private_place(*target, bitmap, width, height, metric)) {
                 stbtt_FreeBitmap(bitmap, nullptr);
-                metric.offset_x = static_cast<float>(offset_x);
+                const int cell = static_cast<int>((*target).pixel_height);
+                const int shown = width < cell ? width : cell;
+                const int paste_x = (cell - shown) / 2;
+                metric.offset_x = (static_cast<float>(cell - width) * 0.5f) - static_cast<float>(paste_x);
                 metric.offset_y = static_cast<float>(-offset_y);
                 return metric;
             }

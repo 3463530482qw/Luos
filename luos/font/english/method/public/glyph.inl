@@ -3,13 +3,15 @@ namespace Gnik_luos {
         if (!ready) {
             throw std::runtime_error("Font::glyph => No font loaded");
         }
-        if (pixel_height <= 0.0) {
+        const int side = texture_side(pixel_height);
+        if (side <= 0) {
             return Glyph{};
         }
+        const double key = static_cast<double>(side);
         if (stbtt_FindGlyphIndex(&font_info, static_cast<int>(codepoint)) == 0) {
             return Glyph{};
         }
-        const double scale = private_scale(pixel_height);
+        const double scale = private_scale(key);
         int advance = 0;
         int bearing = 0;
         stbtt_GetCodepointHMetrics(&font_info, static_cast<int>(codepoint), &advance, &bearing);
@@ -18,15 +20,15 @@ namespace Gnik_luos {
         if (codepoint < 32) {
             return blank;
         }
-        const auto found = atlas_map.find(pixel_height);
+        const auto found = atlas_map.find(key);
         std::shared_ptr<Atlas_info> target{};
         if (found == atlas_map.end()) {
             if (atlas_map.size() >= font_size_limit) {
                 throw std::runtime_error("Font::glyph => Too many sizes on one font: " + name);
             }
             target = std::make_shared<Atlas_info>();
-            (*target).pixel_height = pixel_height;
-            atlas_map[pixel_height] = target;
+            (*target).pixel_height = key;
+            atlas_map[key] = target;
         } else {
             target = (*found).second;
         }
@@ -36,7 +38,7 @@ namespace Gnik_luos {
             return (*cached).second;
         }
         Glyph baked = private_bake(target, codepoint, scale, blank.advance);
-        atlas_map[pixel_height] = target;
+        atlas_map[key] = target;
         if (baked.width <= 0.0f || baked.height <= 0.0f) {
             return blank;
         }

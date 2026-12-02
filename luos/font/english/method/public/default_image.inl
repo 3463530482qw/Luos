@@ -1,6 +1,11 @@
 namespace Gnik_luos {
     Information_image Font::default_image(int side) {
-        side = std::clamp(side, font_default_texture_size, font_default_texture_limit);
+        if (side < 1) {
+            side = 1;
+        }
+        if (side > font_default_texture_limit) {
+            side = font_default_texture_limit;
+        }
         const int thickness = std::max(2, side / 16);
         std::vector<unsigned char> pixels(static_cast<size_t>(side) * side * 4, 0);
         const auto fill = [&pixels, side](int x0, int y0, int x1, int y1, unsigned char red, unsigned char green, unsigned char blue) {
