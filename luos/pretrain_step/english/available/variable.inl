@@ -6,3 +6,6 @@ Cross_entropy entropy;
 Adamw optimizer;
 Tensor shifted;
 float loss{0.0f};
+int total_steps{1};
+float base_learning_rate{1.0e-3f};
+float warmup_ratio{0.0f};

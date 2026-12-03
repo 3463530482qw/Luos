@@ -6,6 +6,7 @@
 #include "luos/block/main.hpp"
 #include "luos/cross_entropy/main.hpp"
 #include "luos/adamw/main.hpp"
+#include "luos/schedule/main.hpp"
 namespace Gnik_luos {
     class Pretrain_step {
         public:

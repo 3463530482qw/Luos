@@ -3,6 +3,7 @@ namespace Gnik_luos {
         if (token.size() < 2 || label.size() != token.size()) {
             throw std::runtime_error("Pretrain_step::run => token and label length doesn't match");
         }
+        optimizer.learning_rate = learning_rate(optimizer.step_count + 1, total_steps, base_learning_rate, warmup_ratio);
         embedding.forward(token);
         block.forward(embedding.result);
         final_norm.forward(block.result);
