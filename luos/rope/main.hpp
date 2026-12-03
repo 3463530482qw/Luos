@@ -1,4 +1,3 @@
-#include "luos/tensor/main.hpp"
 namespace Gnik_luos {
     class Rope {
         public:

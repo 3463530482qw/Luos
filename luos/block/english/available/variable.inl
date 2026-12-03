@@ -1,0 +1,13 @@
+Rms_norm input_norm;
+Linear q_proj;
+Linear k_proj;
+Linear v_proj;
+Rms_norm q_norm;
+Rms_norm k_norm;
+Rope rope;
+Attention attention;
+Linear o_proj;
+Tensor attn_sum;
+Rms_norm post_norm;
+Feed_forward mlp;
+Tensor result;
