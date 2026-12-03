@@ -1,5 +1,5 @@
 Embedding embedding;
-Block block;
+std::vector<Block> layer;
 Rms_norm final_norm;
 Linear head;
 Cross_entropy entropy;

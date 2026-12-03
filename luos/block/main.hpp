@@ -1,3 +1,4 @@
+#include "luos/mixture/main.hpp"
 namespace Gnik_luos {
     class Block {
         public:
@@ -11,5 +12,6 @@ namespace Gnik_luos {
 }
 #include "main.inl"
 #include "english/method/public/shape.inl"
+#include "english/method/public/adapt.inl"
 #include "english/method/public/forward.inl"
 #include "english/method/public/backward.inl"

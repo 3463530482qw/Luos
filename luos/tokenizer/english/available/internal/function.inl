@@ -1,0 +1,17 @@
+void build_byte();
+void build_span();
+bool span_has(const std::vector<std::pair<char32_t, char32_t>>& span, char32_t code);
+bool letter(char32_t code);
+bool number(char32_t code);
+bool gap(char32_t code);
+char32_t read_code(const std::string& text, size_t& index);
+void append_code(std::string& out, char32_t code);
+void skip_space(const std::string& text, size_t& index);
+std::string parse_string(const std::string& text, size_t& index);
+void skip_value(const std::string& text, size_t& index);
+void parse_added(const std::string& text);
+void parse_vocab(const std::string& text);
+void parse_merge(const std::string& text);
+std::vector<std::string> split_text(const std::string& text);
+std::vector<std::string> merge_symbol(std::vector<std::string> symbol);
+std::vector<int> encode_piece(const std::string& text);

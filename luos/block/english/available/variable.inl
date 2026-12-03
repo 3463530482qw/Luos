@@ -1,3 +1,5 @@
+size_t head_count{1};
+size_t kv_count{1};
 Rms_norm input_norm;
 Linear q_proj;
 Linear k_proj;
@@ -9,5 +11,7 @@ Attention attention;
 Linear o_proj;
 Tensor attn_sum;
 Rms_norm post_norm;
+bool moe{false};
 Feed_forward mlp;
+Mixture mixture;
 Tensor result;

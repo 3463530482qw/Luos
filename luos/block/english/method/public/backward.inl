@@ -3,9 +3,14 @@ namespace Gnik_luos {
         if (result.grad.size() != result.data.size() || attn_sum.shape != input.shape || result.shape != input.shape) {
             throw std::runtime_error("Block::backward => result grad is missing");
         }
-        mlp.result.grad = result.grad;
         post_norm.result.requires_grad = true;
-        mlp.backward(post_norm.result);
+        if (moe) {
+            mixture.result.grad = result.grad;
+            mixture.backward(post_norm.result);
+        } else {
+            mlp.result.grad = result.grad;
+            mlp.backward(post_norm.result);
+        }
         attn_sum.requires_grad = true;
         post_norm.backward(attn_sum);
         for (size_t index = 0; index < result.grad.size(); index++) {

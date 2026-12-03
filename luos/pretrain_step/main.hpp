@@ -20,4 +20,5 @@ namespace Gnik_luos {
 }
 #include "main.inl"
 #include "english/method/public/shape.inl"
+#include "english/method/public/adapt.inl"
 #include "english/method/public/run.inl"

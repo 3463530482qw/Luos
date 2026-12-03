@@ -41,5 +41,8 @@ namespace Gnik_luos {
                 }
             }
         }
+        if (adapted) {
+            adapter.backward(input, result);
+        }
     }
 }

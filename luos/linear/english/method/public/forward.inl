@@ -23,5 +23,8 @@ namespace Gnik_luos {
                 result.data[row * out_count + out] = sum;
             }
         }
+        if (adapted) {
+            adapter.forward(input, result);
+        }
     }
 }

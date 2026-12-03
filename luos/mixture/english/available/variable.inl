@@ -1,0 +1,10 @@
+size_t expert_count{1};
+size_t top_count{1};
+float aux_coef{5.0e-4f};
+float aux_loss{0.0f};
+Linear gate;
+std::vector<Feed_forward> expert;
+Tensor score;
+Tensor result;
+std::vector<int> choice;
+std::vector<float> mix;
