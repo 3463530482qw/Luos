@@ -1,0 +1,36 @@
+namespace Gnik_luos {
+    inline void Pretrain_step::run(const std::vector<int>& token, const std::vector<int>& label, float max_norm) {
+        if (token.size() < 2 || label.size() != token.size()) {
+            throw std::runtime_error("Pretrain_step::run => token and label length doesn't match");
+        }
+        embedding.forward(token);
+        embedding.result.requires_grad = true;
+        head.forward(embedding.result);
+        size_t row_count = token.size() - 1;
+        size_t vocab = embedding.weight.shape[0];
+        shifted.shape = {row_count, vocab};
+        shifted.data.assign(row_count * vocab, 0.0f);
+        shifted.grad.clear();
+        for (size_t row = 0; row < row_count; row++) {
+            for (size_t column = 0; column < vocab; column++) {
+                shifted.data[row * vocab + column] = head.result.data[row * vocab + column];
+            }
+        }
+        std::vector<int> next_label(label.begin() + 1, label.end());
+        entropy.forward(shifted, next_label);
+        loss = entropy.loss;
+        shifted.requires_grad = true;
+        entropy.backward(shifted);
+        head.result.grad.assign(head.result.data.size(), 0.0f);
+        for (size_t row = 0; row < row_count; row++) {
+            for (size_t column = 0; column < vocab; column++) {
+                head.result.grad[row * vocab + column] = shifted.grad[row * vocab + column];
+            }
+        }
+        head.backward(embedding.result);
+        embedding.backward();
+        optimizer.clip_grad(max_norm);
+        optimizer.step();
+        embedding.weight.zero_grad();
+    }
+}
