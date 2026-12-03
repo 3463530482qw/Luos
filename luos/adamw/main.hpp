@@ -11,4 +11,5 @@ namespace Gnik_luos {
 }
 #include "main.inl"
 #include "english/method/public/add.inl"
+#include "english/method/public/clip_grad.inl"
 #include "english/method/public/step.inl"
