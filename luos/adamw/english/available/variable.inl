@@ -1,0 +1,11 @@
+std::vector<Tensor*> parameter;
+std::vector<std::vector<float>> moment;
+std::vector<std::vector<float>> velocity;
+int step_count{0};
+float beta1_power{1.0f};
+float beta2_power{1.0f};
+float learning_rate{1.0e-3f};
+float beta1{0.9f};
+float beta2{0.999f};
+float eps{1.0e-8f};
+float weight_decay{1.0e-2f};
