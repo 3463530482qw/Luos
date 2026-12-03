@@ -12,3 +12,6 @@ namespace Gnik_luos {
 }
 #include "main.inl"
 #include "english/method/public/add.inl"
+#include "english/method/public/add_backward.inl"
+#include "english/method/public/matmul.inl"
+#include "english/method/public/matmul_backward.inl"

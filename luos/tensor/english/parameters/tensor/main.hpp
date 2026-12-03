@@ -9,3 +9,4 @@ namespace Gnik_luos {
 #include "english/method/public/size.inl"
 #include "english/method/public/reshape.inl"
 #include "english/method/public/at.inl"
+#include "english/method/public/zero_grad.inl"
