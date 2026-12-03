@@ -1,4 +1,3 @@
-#include "luos/linear/main.hpp"
 namespace Gnik_luos {
     class Feed_forward {
         public:

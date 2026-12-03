@@ -1,4 +1,9 @@
 #include "luos/tie/main.hpp"
+#include "luos/feed_forward/main.hpp"
+#include "luos/rms_norm/main.hpp"
+#include "luos/attention/main.hpp"
+#include "luos/rope/main.hpp"
+#include "luos/block/main.hpp"
 #include "luos/cross_entropy/main.hpp"
 #include "luos/adamw/main.hpp"
 namespace Gnik_luos {

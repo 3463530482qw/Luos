@@ -4,8 +4,9 @@ namespace Gnik_luos {
             throw std::runtime_error("Pretrain_step::run => token and label length doesn't match");
         }
         embedding.forward(token);
-        embedding.result.requires_grad = true;
-        head.forward(embedding.result);
+        block.forward(embedding.result);
+        final_norm.forward(block.result);
+        head.forward(final_norm.result);
         size_t row_count = token.size() - 1;
         size_t vocab = embedding.weight.shape[0];
         shifted.shape = {row_count, vocab};
@@ -27,10 +28,18 @@ namespace Gnik_luos {
                 head.result.grad[row * vocab + column] = shifted.grad[row * vocab + column];
             }
         }
-        head.backward(embedding.result);
+        final_norm.result.requires_grad = true;
+        head.backward(final_norm.result);
+        block.result.requires_grad = true;
+        final_norm.backward(block.result);
+        embedding.result.requires_grad = true;
+        block.backward(embedding.result);
         embedding.backward();
         optimizer.clip_grad(max_norm);
         optimizer.step();
-        embedding.weight.zero_grad();
+        for (Tensor* item : optimizer.parameter) {
+            Tensor& value = *item;
+            value.zero_grad();
+        }
     }
 }
