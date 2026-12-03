@@ -1,0 +1,2 @@
+Tensor weight;
+Tensor result;
