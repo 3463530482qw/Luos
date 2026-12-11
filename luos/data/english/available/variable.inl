@@ -1,1 +1,0 @@
-Database_config config;
