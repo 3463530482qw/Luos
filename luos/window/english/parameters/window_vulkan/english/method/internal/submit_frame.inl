@@ -32,6 +32,7 @@ namespace Gnik_luos {
         submit_info.setPSignalSemaphores(&*synchronization.render_finished_per_image[image_index]);
 
         vulkan_engine().graphics_queue.submit(submit_info, *synchronization.frame_fence);
+        texture.finish_frame(line_render.group_texture);
 
         vk::PresentInfoKHR present_info;
         present_info.setWaitSemaphoreCount(1);

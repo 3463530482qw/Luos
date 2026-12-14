@@ -1,8 +1,8 @@
 namespace Gnik_luos {
     void Vulkan_texture::record_barrier(const vk::raii::CommandBuffer& command_buffer, const std::string& key) {
         auto it = slot.find(key);
-        if (it == slot.end() || !it->second.pending) {
-            return;   // 没用过这张图,或者布局早就换好了
+        if (it == slot.end() || !it->second.pending || it->second.recorded) {
+            return;   // 没用过这张图、布局早就换好了,或者当前命令缓冲已经录过
         }
         vk::ImageMemoryBarrier barrier;
         barrier.setOldLayout(vk::ImageLayout::eUndefined);
@@ -14,6 +14,6 @@ namespace Gnik_luos {
         barrier.setSrcAccessMask(vk::AccessFlagBits::eHostWrite);
         barrier.setDstAccessMask(vk::AccessFlagBits::eShaderRead);
         command_buffer.pipelineBarrier(vk::PipelineStageFlagBits::eHost, vk::PipelineStageFlagBits::eFragmentShader, {}, {}, {}, barrier);
-        it->second.pending = false;   // 布局跟着图走,后面的帧不用再记
+        it->second.recorded = true;
     }
 }

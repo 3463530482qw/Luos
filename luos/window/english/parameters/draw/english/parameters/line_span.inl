@@ -1,7 +1,7 @@
 namespace Gnik_luos {
     // 一条绘制命令在本帧顶点表里占的那一段,以及它的贴图与几何
     struct Line_span {
-        std::string texture_key{};    // 贴图键:块文件夹路径、单个图片文件路径,或"font:<字体>:<版本>:<身份>:<宽>x<高>";空 = 走库内那张纯色
+        std::string texture_key{};    // 贴图键:块文件路径、单个图片文件路径,或 image:<身份/像素地址>:<宽>x<高>;空 = 走库内那张纯色
         size_t begin{0};
         size_t count{0};
         double size_x{0.0};           // 截面两个几何值:每段每面那些块的尺寸由它们与段长算

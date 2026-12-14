@@ -2,6 +2,8 @@ namespace Gnik_luos {
     // 视口 = 窗口里的最大内接矩形:比例按画布口径取,四周余量就是灰边
     // 输入量由 Window_vulkan 推过来(值语义),视口自己不认识窗口
     void Vulkan_viewport::rebuild(const Viewport_input& input) {
+        window_width = input.window_width;
+        window_height = input.window_height;
         // 尺寸为 0(最小化)时不取 0/0:除零得到 nan,写进视口就是整帧黑屏
         if (input.window_width == 0 || input.window_height == 0) {
             width = 0;

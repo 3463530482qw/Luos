@@ -39,7 +39,9 @@ namespace Gnik_luos {
 
         #ifndef NDEBUG
             if (support_debug_utils) {
-                vk::raii::DebugUtilsMessengerEXT messenger(instance, debug_create_info);
+                vk::DebugUtilsMessengerCreateInfoEXT messenger_info = debug_create_info;
+                messenger_info.setPNext(nullptr);
+                debug_messenger = vk::raii::DebugUtilsMessengerEXT(instance, messenger_info);
             }
         #endif
     }

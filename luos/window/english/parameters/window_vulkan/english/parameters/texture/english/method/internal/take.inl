@@ -16,8 +16,8 @@ namespace Gnik_luos {
             create_slot(created, passed->data, static_cast<uint32_t>(passed->width), static_cast<uint32_t>(passed->height));
         } else if (key.empty()) {
             create_slot(created, solid, 1, 1);   // 键为空:就是库内这张纯色
-        } else if (key.find(':') != std::string::npos) {
-            // 键里带冒号 = 直接交过来的像素(图片、字体图集):没给像素是调用方出了错,报一行、退回纯色,不当场抛
+        } else if (key.rfind("image:", 0) == 0) {
+            // image: 前缀 = 直接交过来的像素(图片、字体图集):没给像素是调用方出了错,报一行、退回纯色,不当场抛
             std::cerr << "直接交的像素缺失,已退回纯色: " << key << std::endl;
             create_slot(created, solid, 1, 1);
         } else {

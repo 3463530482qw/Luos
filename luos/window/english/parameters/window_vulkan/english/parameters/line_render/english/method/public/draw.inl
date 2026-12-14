@@ -5,6 +5,7 @@ namespace Gnik_luos {
         }
         command_buffer.bindPipeline(vk::PipelineBindPoint::eGraphics, *pipeline);
         command_buffer.pushConstants(*pipeline_layout, vk::ShaderStageFlagBits::eVertex, 0, sizeof(push_constants), &push_constants);
+        texture().begin_command_buffer(group_texture);
         command_buffer.bindVertexBuffers(0, {*vertex_buffer[vertex_frame]}, {0});
         for (size_t index = 0; index < group_range.size(); index++) {
             texture().record_barrier(command_buffer, group_texture[index]);   // 这一块第一次用:补一条布局屏障

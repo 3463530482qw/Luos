@@ -42,9 +42,19 @@ namespace Gnik_luos {
             }
         }
 
-        // 交换链尺寸取视口(窗口内接矩形):两边都由视口模块保证不为 0
-        extent.width = std::clamp(viewport.width, capabilities.minImageExtent.width, capabilities.maxImageExtent.width);
-        extent.height = std::clamp(viewport.height, capabilities.minImageExtent.height, capabilities.maxImageExtent.height);
+        // 交换链铺满整个窗口:平台给出 currentExtent 就必须照用,否则用窗口尺寸夹到能力范围
+        vk::Extent2D desired_extent{viewport.window_width, viewport.window_height};
+        const bool has_current_extent =
+            capabilities.currentExtent.width != std::numeric_limits<uint32_t>::max() &&
+            capabilities.currentExtent.height != std::numeric_limits<uint32_t>::max();
+        if (has_current_extent) {
+            desired_extent = capabilities.currentExtent;
+        }
+        extent.width = std::clamp(desired_extent.width, capabilities.minImageExtent.width, capabilities.maxImageExtent.width);
+        extent.height = std::clamp(desired_extent.height, capabilities.minImageExtent.height, capabilities.maxImageExtent.height);
+        if (extent.width == 0 || extent.height == 0) {
+            throw vk::OutOfDateKHRError("surface is not ready");
+        }
 
         preferred_image_count = capabilities.minImageCount + 1;
         if (capabilities.maxImageCount > 0 && preferred_image_count > capabilities.maxImageCount) {

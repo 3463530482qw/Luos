@@ -7,5 +7,6 @@ namespace Gnik_luos {
         vk::raii::DescriptorPool pool{nullptr};
         vk::raii::DescriptorSet descriptor{nullptr};
         bool pending{false};           // 还在 UNDEFINED 布局:第一次用之前要补一条屏障
+        bool recorded{false};          // 当前命令缓冲里已经录过这条屏障
     };
 }

@@ -1,7 +1,8 @@
 namespace Gnik_luos {
     void Json::refresh(std::string_view json_path, std::string_view name) {
-        if (data.find(name.data()) == data.end()) {
-            throw std::runtime_error(std::string("Json::refresh => The configuration file doesn't exist: ") + name.data());
+        const std::string key(name);
+        if (data.find(key) == data.end()) {
+            throw std::runtime_error("Json::refresh => The configuration file doesn't exist: " + key);
         }
         std::error_code error;
         const std::filesystem::file_time_type current =
@@ -10,7 +11,7 @@ namespace Gnik_luos {
             throw std::runtime_error(
                 "Json::refresh => Failed to read the write time of " + std::string(json_path) + ": " + error.message());
         }
-        auto [time, inserted] = write_times.try_emplace(name.data(), current);
+        auto [time, inserted] = write_times.try_emplace(key, current);
         if (inserted || current == time->second) {
             return;
         }

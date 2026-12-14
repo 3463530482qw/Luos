@@ -6,10 +6,10 @@ namespace Gnik_luos {
         if (json.get_object().get(json_object)) {
             throw std::runtime_error("Image::batch_load => JSON load failed");
         }
-        if (json_object.at_key(type.data()).get(config) || !config.is_object()) {
+        if (json_object.at_key(type).get(config) || !config.is_object()) {
             throw std::runtime_error(
                 std::string("Image::batch_load => \"") +
-                type.data() +
+                std::string(type) +
                 std::string("\" does not exist")
             );
         }
@@ -18,7 +18,7 @@ namespace Gnik_luos {
             if (field.value.get_string().get(temporary_path)) {
                 throw std::runtime_error(
                     std::string("Image::batch_load => path for \"") +
-                    field.key.data() +
+                    std::string(field.key) +
                     std::string("\" is not a string")
                 );
             }

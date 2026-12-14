@@ -12,6 +12,7 @@ namespace Gnik_luos {
         }
         name = path;
         atlas_map.clear();
+        ready = false;
         private_load();
         return *this;
     }

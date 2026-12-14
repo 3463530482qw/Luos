@@ -32,7 +32,8 @@ namespace Gnik_luos {
         } else {
             target = (*found).second;
         }
-        std::lock_guard<std::mutex> lock((*target).guard);
+        std::shared_ptr<Atlas_info> locked_atlas = target;
+        std::lock_guard<std::mutex> lock((*locked_atlas).guard);
         const auto cached = (*target).glyph.find(codepoint);
         if (cached != (*target).glyph.end()) {
             return (*cached).second;

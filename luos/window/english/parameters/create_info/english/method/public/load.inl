@@ -4,10 +4,10 @@ namespace Gnik_luos {
             throw std::runtime_error("windowinfo::batch_load: JSON load failed");
         }
 
-        if (json_object.at_key(type.data()).get(config) || !config.is_object()) {
+        if (json_object.at_key(type).get(config) || !config.is_object()) {
             throw std::runtime_error(
-                std::string("windowinfo::batch_load: \"") + 
-                type.data() + 
+                std::string("windowinfo::batch_load: \"") +
+                std::string(type) +
                 std::string("\" Doesn't exist")
             );
         }
