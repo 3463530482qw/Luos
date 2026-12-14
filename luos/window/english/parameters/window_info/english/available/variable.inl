@@ -19,9 +19,9 @@ float vulkan_clear_alpha{1.0f};
 // 透视档下站位是"画布中心正前方、距离让画布与逻辑窗口一一对应"的地方,由 Camera::apply_default 算)
 bool has_camera{false};
 bool camera_is_perspective{false};
-double camera_x{800.0};
-double camera_y{-450.0};
-double camera_z{0.0};   // 站位 z:写成 0 表示"交给默认贴合",显式给负数才是应用自己的取景
+double camera_x{0.0};
+double camera_y{0.0};
+double camera_z{0.0};
 double camera_rotation_x{0.0};
 double camera_rotation_y{0.0};
 double camera_rotation_z{0.0};

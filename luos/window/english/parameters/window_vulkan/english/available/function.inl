@@ -5,3 +5,4 @@ void draw_frame();
 void destroy();
 double viewport_origin_x() const;   // 视口(窗口内接矩形)在原窗口里的左偏移(灰边宽度)
 double viewport_origin_y() const;   // 视口在原窗口里的上偏移(灰边高度)
+double viewport_scale() const;   // 视口像素 / 画布像素

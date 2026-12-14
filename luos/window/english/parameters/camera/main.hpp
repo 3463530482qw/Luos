@@ -7,8 +7,6 @@ namespace Gnik_luos {
         public:
             #include "english/available/function.inl"
         private:
-            #include "english/available/internal/variable.inl"
-        private:
             #include "english/available/internal/function.inl"
     };
 }

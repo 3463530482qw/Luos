@@ -18,8 +18,10 @@ namespace Gnik_luos {
             width = window_settings_info.width;
             height = window_settings_info.height;
         }
-        aspectratio = static_cast<float>(width) / static_cast<float>(height);
         logic_width = window_settings_info.logic_width;
         logic_height = window_settings_info.logic_height;
+        aspectratio = (logic_width > 0 && logic_height > 0)
+            ? static_cast<float>(logic_width) / static_cast<float>(logic_height)
+            : 0.0f;
     }
 }

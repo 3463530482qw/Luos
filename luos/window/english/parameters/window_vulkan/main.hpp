@@ -31,6 +31,7 @@ namespace Gnik_luos {
 #include "english/method/public/draw_frame.inl"
 #include "english/method/public/destroy.inl"
 #include "english/method/public/viewport_origin.inl"
+#include "english/method/public/viewport_scale.inl"
 #include "english/method/internal/find_graphics_queue_family.inl"
 #include "english/method/internal/vulkan_engine.inl"
 #include "english/method/internal/create_swapchain.inl"

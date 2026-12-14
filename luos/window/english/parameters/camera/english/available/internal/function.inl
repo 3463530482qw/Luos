@@ -1,6 +1,6 @@
-double private_aspect() const;   // 视口宽 / 视口高,取景范围自己算,调用方不再各算一份
+double private_aspect() const;
 Rotation_basis private_rotation_basis() const;
-Vector3 private_view_direction(const Vector3& view_direction) const;   // 视图空间方向 → 世界方向
+Vector3 private_view_direction(const Vector3& view_direction) const;
 Matrix4 private_perspective_matrix(double aspect) const;
 Matrix4 private_orthographic_matrix() const;
-double private_fit_distance() const;   // 画布精确塞进取景框需要的距离
+double private_fit_distance() const;
